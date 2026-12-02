@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Profesionales · ReservaCECAR</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+    <script defer src="../js/configuracion.js"></script>
+    <script defer src="../js/componente.js"></script>
+    <script defer src="../js/sesion.js"></script>
+    <script defer src="../js/profesionales.js"></script>
+</head>
+
+<body onload="iniciarPagina()">
+    <header class="encabezado">
+        <p>Gestor: <strong id="gestor"></strong></p>
+        <button type="button" class="secundario" onclick="cerrarSesion()">Cerrar sesión</button>
+    </header>
+    <main>
+        <a class="boton secundario" href="menu.html">Volver al inicio</a>
+        <div class="titulo">
+            <h1>Profesionales</h1>
+            <div>
+                <button type="button" onclick="nuevo()">Nuevo</button>
+            </div>
+        </div>
+        <div class="tabla">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Documento</th>
+                        <th>Nombres</th>
+                        <th>Apellidos</th>
+                        <th>Especialidad</th>
+                        <th>Porcentaje</th>
+                        <th>Estado</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="profesionales"></tbody>
+            </table>
+        </div>
+    </main>
+
+    <div class="fondo" id="modalProfesional" hidden>
+        <form class="modal" onsubmit="guardar(); return false;">
+            <div class="cabeceraModal">
+                <h2 id="tituloModal">Nuevo profesional</h2>
+                <button type="button" class="cerrar" onclick="cerrarModal('modalProfesional')">×</button>
+            </div>
+            <label for="documento">Documento de identidad (obligatorio)</label>
+            <input id="documento" placeholder="Ingrese su número de documento" required pattern=".*\S.*" title="Escriba algún carácter distinto de un espacio.">
+
+            <label for="nombres">Nombres (obligatorio)</label>
+            <input id="nombres" placeholder="Digite sus nombres" required pattern=".*\S.*" title="Escriba algún carácter distinto de un espacio.">
+
+            <label for="apellidos">Apellidos (obligatorio)</label>
+            <input id="apellidos" placeholder="Ingrese sus apellidos" required pattern=".*\S.*" title="Escriba algún carácter distinto de un espacio.">
+
+            <label for="fechaNacimiento">Fecha de nacimiento</label>
+            <input id="fechaNacimiento" type="date">
+
+            <label for="porcentaje">Porcentaje</label>
+            <input id="porcentaje" type="number" min="0" max="100" step="any" placeholder="Digite el porcentaje (0-100)" required>
+
+            <label for="especialidad">Especialidad</label>
+            <select id="especialidad" required></select>
+
+            <label class="casilla"><input id="estado" type="checkbox">Activo</label>
+
+            <p class="error" id="errorProfesional"></p>
+            <div class="botonesModal">
+                <button type="button" class="secundario" onclick="cerrarModal('modalProfesional')">Cancelar</button>
+                <button type="submit" id="botonGuardar">Guardar</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="fondo" id="modalEliminar" hidden>
+        <div class="modal">
+            <div class="cabeceraModal">
+                <h2>¿Eliminar registro?</h2>
+                <button type="button" class="cerrar" onclick="cerrarModal('modalEliminar')">×</button>
+            </div>
+            <p class="texto">Esta acción es permanente y no se puede deshacer.</p>
+            <p class="error" id="errorEliminar"></p>
+            <div class="botonesModal">
+                <button type="button" class="secundario" onclick="cerrarModal('modalEliminar')">Cancelar</button>
+                <button type="button" id="botonEliminar" onclick="eliminar()">Eliminar</button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

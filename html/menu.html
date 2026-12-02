@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inicio · ReservaCECAR</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+    <script defer src="../js/configuracion.js"></script>
+    <script defer src="../js/sesion.js"></script>
+</head>
+
+<body onload="validarSesion()">
+    <header class="encabezado">
+        <p>Gestor: <strong id="gestor"></strong></p>
+        <button type="button" class="secundario" onclick="cerrarSesion()">Cerrar sesión</button>
+    </header>
+    <main>
+        <h1>Bienvenido</h1>
+        <p class="subtitulo">Elige un módulo para empezar.</p>
+        <div class="tarjetas">
+            <a class="tarjeta" href="clientes.html">Clientes</a>
+            <a class="tarjeta" href="especialidades.html">Especialidades</a>
+            <a class="tarjeta" href="profesionales.html">Profesionales</a>
+            <a class="tarjeta" href="servicios.html">Servicios</a>
+            <a class="tarjeta" href="horarios.html">Horarios laborales</a>
+            <a class="tarjeta" href="eventualidades.html">Eventualidades</a>
+            <a class="tarjeta" href="disponibilidad.html">Disponibilidad</a>
+            <a class="tarjeta" href="reservas.html">Reservas</a>
+        </div>
+    </main>
+</body>
+
+</html>

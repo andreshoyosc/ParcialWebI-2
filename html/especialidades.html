@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Especialidades · ReservaCECAR</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+    <script defer src="../js/configuracion.js"></script>
+    <script defer src="../js/componente.js"></script>
+    <script defer src="../js/sesion.js"></script>
+    <script defer src="../js/especialidades.js"></script>
+</head>
+
+<body onload="iniciarPagina()">
+    <header class="encabezado">
+        <p>Gestor: <strong id="gestor"></strong></p>
+        <button type="button" class="secundario" onclick="cerrarSesion()">Cerrar sesión</button>
+    </header>
+    <main>
+        <a class="boton secundario" href="menu.html">Volver al inicio</a>
+        <div class="titulo">
+            <h1>Especialidades</h1>
+            <div>
+                <button type="button" onclick="nuevo()">Nuevo</button>
+            </div>
+        </div>
+        <div class="tabla">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="especialidades"></tbody>
+            </table>
+        </div>
+    </main>
+
+    <div class="fondo" id="modalEspecialidad" hidden>
+        <form class="modal" onsubmit="guardar(); return false;">
+            <div class="cabeceraModal">
+                <h2 id="tituloModal">Nueva especialidad</h2>
+                <button type="button" class="cerrar" onclick="cerrarModal('modalEspecialidad')">×</button>
+            </div>
+            <label for="nombre">Nombre</label>
+            <input id="nombre" placeholder="Ingrese el nombre de la especialidad" required pattern=".*\S.*" title="Escriba algún carácter distinto de un espacio.">
+
+            <p class="error" id="errorEspecialidad"></p>
+            <div class="botonesModal">
+                <button type="button" class="secundario" onclick="cerrarModal('modalEspecialidad')">Cancelar</button>
+                <button type="submit" id="botonGuardar">Guardar</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="fondo" id="modalEliminar" hidden>
+        <div class="modal">
+            <div class="cabeceraModal">
+                <h2>¿Eliminar registro?</h2>
+                <button type="button" class="cerrar" onclick="cerrarModal('modalEliminar')">×</button>
+            </div>
+            <p class="texto">Esta acción es permanente y no se puede deshacer.</p>
+            <p class="error" id="errorEliminar"></p>
+            <div class="botonesModal">
+                <button type="button" class="secundario" onclick="cerrarModal('modalEliminar')">Cancelar</button>
+                <button type="button" id="botonEliminar" onclick="eliminar()">Eliminar</button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

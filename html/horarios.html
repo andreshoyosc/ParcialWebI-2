@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Horarios laborales · ReservaCECAR</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+    <script defer src="../js/configuracion.js"></script>
+    <script defer src="../js/componente.js"></script>
+    <script defer src="../js/sesion.js"></script>
+    <script defer src="../js/horarios.js"></script>
+</head>
+
+<body onload="iniciarPagina()">
+    <header class="encabezado">
+        <p>Gestor: <strong id="gestor"></strong></p>
+        <button type="button" class="secundario" onclick="cerrarSesion()">Cerrar sesión</button>
+    </header>
+    <main>
+        <a class="boton secundario" href="menu.html">Volver al inicio</a>
+        <div class="titulo">
+            <h1>Horarios laborales</h1>
+            <div>
+                <button type="button" onclick="nuevoMasivo()">Varios días</button>
+                <button type="button" onclick="nuevo()">Nuevo</button>
+            </div>
+        </div>
+        <div class="tabla">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Profesional</th>
+                        <th>Día</th>
+                        <th>Hora inicio</th>
+                        <th>Hora fin</th>
+                        <th>Almuerzo</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="horarios"></tbody>
+            </table>
+        </div>
+    </main>
+
+    <div class="fondo" id="modalHorario" hidden>
+        <form class="modal" onsubmit="guardar(); return false;">
+            <div class="cabeceraModal">
+                <h2 id="tituloModal">Nuevo horario</h2>
+                <button type="button" class="cerrar" onclick="cerrarModal('modalHorario')">×</button>
+            </div>
+            <label for="profesional">Profesional (obligatorio)</label>
+            <select id="profesional" required></select>
+
+            <label for="dia">Día de la semana (obligatorio)</label>
+            <select id="dia" required>
+                <option value="">Selecciona el día</option>
+                <option value="1">Lunes</option>
+                <option value="2">Martes</option>
+                <option value="3">Miércoles</option>
+                <option value="4">Jueves</option>
+                <option value="5">Viernes</option>
+                <option value="6">Sábado</option>
+                <option value="0">Domingo</option>
+            </select>
+
+            <label for="horaInicio">Hora de inicio (obligatorio)</label>
+            <input id="horaInicio" type="time" required>
+
+            <label for="horaFin">Hora de fin (obligatorio)</label>
+            <input id="horaFin" type="time" required>
+
+            <label class="casilla"><input id="tieneAlmuerzo" type="checkbox" onchange="mostrarAlmuerzo('tieneAlmuerzo', 'almuerzo')">Tiene almuerzo</label>
+            <div id="almuerzo" hidden>
+                <label for="inicioAlmuerzo">Inicio y fin de almuerzo</label>
+                <div class="grupoClave">
+                    <input id="inicioAlmuerzo" type="time">
+                    <input id="finAlmuerzo" type="time">
+                </div>
+            </div>
+
+            <p class="error" id="errorHorario"></p>
+            <div class="botonesModal">
+                <button type="button" class="secundario" onclick="cerrarModal('modalHorario')">Cancelar</button>
+                <button type="submit" id="botonGuardar">Guardar</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="fondo" id="modalMasivo" hidden>
+        <form class="modal" onsubmit="guardarMasivo(); return false;">
+            <div class="cabeceraModal">
+                <h2>Registro masivo</h2>
+                <button type="button" class="cerrar" onclick="cerrarModal('modalMasivo')">×</button>
+            </div>
+            <p class="texto">Elige el profesional y los días (lunes a sábado) con la misma jornada.</p>
+
+            <label for="masivoProfesional">Profesional (obligatorio)</label>
+            <select id="masivoProfesional" required></select>
+
+            <label>Días</label>
+            <div class="dias">
+                <label class="casilla"><input type="checkbox" name="masivoDia" value="1">Lunes</label>
+                <label class="casilla"><input type="checkbox" name="masivoDia" value="2">Martes</label>
+                <label class="casilla"><input type="checkbox" name="masivoDia" value="3">Miércoles</label>
+                <label class="casilla"><input type="checkbox" name="masivoDia" value="4">Jueves</label>
+                <label class="casilla"><input type="checkbox" name="masivoDia" value="5">Viernes</label>
+                <label class="casilla"><input type="checkbox" name="masivoDia" value="6">Sábado</label>
+            </div>
+
+            <label for="masivoHoraInicio">Hora de inicio (obligatorio)</label>
+            <input id="masivoHoraInicio" type="time" required>
+
+            <label for="masivoHoraFin">Hora de fin (obligatorio)</label>
+            <input id="masivoHoraFin" type="time" required>
+
+            <label class="casilla"><input id="masivoTieneAlmuerzo" type="checkbox" onchange="mostrarAlmuerzo('masivoTieneAlmuerzo', 'masivoAlmuerzo')">Tiene almuerzo</label>
+            <div id="masivoAlmuerzo" hidden>
+                <label for="masivoInicioAlmuerzo">Inicio y fin de almuerzo</label>
+                <div class="grupoClave">
+                    <input id="masivoInicioAlmuerzo" type="time">
+                    <input id="masivoFinAlmuerzo" type="time">
+                </div>
+            </div>
+
+            <p class="error" id="errorMasivo"></p>
+            <div class="botonesModal">
+                <button type="button" class="secundario" onclick="cerrarModal('modalMasivo')">Cancelar</button>
+                <button type="submit" id="botonMasivo">Guardar</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="fondo" id="modalEliminar" hidden>
+        <div class="modal">
+            <div class="cabeceraModal">
+                <h2>¿Eliminar registro?</h2>
+                <button type="button" class="cerrar" onclick="cerrarModal('modalEliminar')">×</button>
+            </div>
+            <p class="texto">Esta acción es permanente y no se puede deshacer.</p>
+            <p class="error" id="errorEliminar"></p>
+            <div class="botonesModal">
+                <button type="button" class="secundario" onclick="cerrarModal('modalEliminar')">Cancelar</button>
+                <button type="button" id="botonEliminar" onclick="eliminar()">Eliminar</button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

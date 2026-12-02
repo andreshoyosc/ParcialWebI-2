@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Disponibilidad · ReservaCECAR</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+    <script defer src="../js/configuracion.js"></script>
+    <script defer src="../js/componente.js"></script>
+    <script defer src="../js/sesion.js"></script>
+    <script defer src="../js/disponibilidad.js"></script>
+</head>
+
+<body onload="iniciarPagina()">
+    <header class="encabezado">
+        <p>Gestor: <strong id="gestor"></strong></p>
+        <button type="button" class="secundario" onclick="cerrarSesion()">Cerrar sesión</button>
+    </header>
+    <main>
+        <a class="boton secundario" href="menu.html">Volver al inicio</a>
+        <div class="titulo">
+            <h1>Disponibilidad</h1>
+            <div>
+                <button type="button" onclick="abrirModal('modalAgenda')">Por fecha</button>
+                <button type="button" onclick="abrirModal('modalConsulta')">Consultar</button>
+            </div>
+        </div>
+        <p class="texto" id="textoConsulta">Usa "Consultar" para buscar horarios disponibles o "Por fecha" para ver la agenda de un día.</p>
+        <div class="tabla">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Hora</th>
+                        <th>Profesional</th>
+                        <th>Servicio</th>
+                        <th>Duración</th>
+                        <th>Estado</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="horarios"></tbody>
+            </table>
+        </div>
+    </main>
+
+    <div class="fondo" id="modalConsulta" hidden>
+        <form class="modal" onsubmit="reservar(); return false;">
+            <div class="cabeceraModal">
+                <h2>Consultar disponibilidad</h2>
+                <button type="button" class="cerrar" onclick="cerrarModal('modalConsulta')">×</button>
+            </div>
+            <label for="fecha">Fecha (obligatorio)</label>
+            <input id="fecha" type="date" onchange="consultar()">
+
+            <label for="servicio">Servicio (obligatorio)</label>
+            <select id="servicio" onchange="consultar()"></select>
+
+            <label for="profesional">Profesional (opcional)</label>
+            <select id="profesional" onchange="consultar()"></select>
+
+            <label for="horario">Horario seleccionado</label>
+            <select id="horario" required>
+                <option value="">Elige fecha y servicio para ver los horarios</option>
+            </select>
+
+            <div class="botonesModal">
+                <button type="button" class="secundario" onclick="cerrarModal('modalConsulta')">Cancelar</button>
+                <button type="submit">Reservar</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="fondo" id="modalAgenda" hidden>
+        <form class="modal" onsubmit="consultarAgenda(); return false;">
+            <div class="cabeceraModal">
+                <h2>Agenda por fecha</h2>
+                <button type="button" class="cerrar" onclick="cerrarModal('modalAgenda')">×</button>
+            </div>
+            <label for="fechaAgenda">Fecha (obligatorio)</label>
+            <input id="fechaAgenda" type="date" required>
+
+            <p class="error" id="errorAgenda"></p>
+            <div class="botonesModal">
+                <button type="button" class="secundario" onclick="cerrarModal('modalAgenda')">Cancelar</button>
+                <button type="submit">Consultar</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="fondo" id="modalSinDisponibilidad" hidden>
+        <div class="modal">
+            <div class="cabeceraModal">
+                <h2>Sin disponibilidad</h2>
+                <button type="button" class="cerrar" onclick="cerrarModal('modalSinDisponibilidad')">×</button>
+            </div>
+            <p class="texto">No hay horarios disponibles para esa fecha y servicio.</p>
+            <div class="botonesModal">
+                <button type="button" onclick="cerrarModal('modalSinDisponibilidad')">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="fondo" id="modalError" hidden>
+        <div class="modal">
+            <div class="cabeceraModal">
+                <h2>Conflicto o error</h2>
+                <button type="button" class="cerrar" onclick="cerrarModal('modalError')">×</button>
+            </div>
+            <p class="texto" id="mensajeError"></p>
+            <div class="botonesModal">
+                <button type="button" onclick="cerrarModal('modalError')">Aceptar</button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
